@@ -32,6 +32,8 @@ type NodeV1beta1Interface interface {
 	HugepagesGetter
 	KsmtunedsGetter
 	NodeConfigsGetter
+	RKE2CertificatesGetter
+	RKE2CertificateRotationsGetter
 }
 
 // NodeV1beta1Client is used to interact with features provided by the node.harvesterhci.io group.
@@ -53,6 +55,14 @@ func (c *NodeV1beta1Client) Ksmtuneds() KsmtunedInterface {
 
 func (c *NodeV1beta1Client) NodeConfigs(namespace string) NodeConfigInterface {
 	return newNodeConfigs(c, namespace)
+}
+
+func (c *NodeV1beta1Client) RKE2Certificates() RKE2CertificateInterface {
+	return newRKE2Certificates(c)
+}
+
+func (c *NodeV1beta1Client) RKE2CertificateRotations() RKE2CertificateRotationInterface {
+	return newRKE2CertificateRotations(c)
 }
 
 // NewForConfig creates a new NodeV1beta1Client for the given config.

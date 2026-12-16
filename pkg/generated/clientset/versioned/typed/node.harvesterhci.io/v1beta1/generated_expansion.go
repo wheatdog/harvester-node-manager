@@ -25,3 +25,7 @@ type HugepageExpansion interface{}
 type KsmtunedExpansion interface{}
 
 type NodeConfigExpansion interface{}
+
+type RKE2CertificateExpansion interface{}
+
+type RKE2CertificateRotationExpansion interface{}

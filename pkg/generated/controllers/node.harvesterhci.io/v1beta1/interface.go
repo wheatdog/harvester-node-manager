@@ -35,6 +35,8 @@ type Interface interface {
 	Hugepage() HugepageController
 	Ksmtuned() KsmtunedController
 	NodeConfig() NodeConfigController
+	RKE2Certificate() RKE2CertificateController
+	RKE2CertificateRotation() RKE2CertificateRotationController
 }
 
 func New(controllerFactory controller.SharedControllerFactory) Interface {
@@ -61,4 +63,12 @@ func (v *version) Ksmtuned() KsmtunedController {
 
 func (v *version) NodeConfig() NodeConfigController {
 	return generic.NewController[*v1beta1.NodeConfig, *v1beta1.NodeConfigList](schema.GroupVersionKind{Group: "node.harvesterhci.io", Version: "v1beta1", Kind: "NodeConfig"}, "nodeconfigs", true, v.controllerFactory)
+}
+
+func (v *version) RKE2Certificate() RKE2CertificateController {
+	return generic.NewNonNamespacedController[*v1beta1.RKE2Certificate, *v1beta1.RKE2CertificateList](schema.GroupVersionKind{Group: "node.harvesterhci.io", Version: "v1beta1", Kind: "RKE2Certificate"}, "rke2certificates", v.controllerFactory)
+}
+
+func (v *version) RKE2CertificateRotation() RKE2CertificateRotationController {
+	return generic.NewNonNamespacedController[*v1beta1.RKE2CertificateRotation, *v1beta1.RKE2CertificateRotationList](schema.GroupVersionKind{Group: "node.harvesterhci.io", Version: "v1beta1", Kind: "RKE2CertificateRotation"}, "rke2certificaterotations", v.controllerFactory)
 }

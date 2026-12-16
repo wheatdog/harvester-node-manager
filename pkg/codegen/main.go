@@ -21,6 +21,8 @@ func main() {
 					nodev1beta1.Ksmtuned{},
 					nodev1beta1.NodeConfig{},
 					nodev1beta1.CloudInit{},
+					nodev1beta1.RKE2Certificate{},
+					nodev1beta1.RKE2CertificateRotation{},
 				},
 				GenerateTypes:   true,
 				GenerateClients: true,

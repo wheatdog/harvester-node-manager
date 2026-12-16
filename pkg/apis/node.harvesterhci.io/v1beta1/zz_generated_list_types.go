@@ -91,3 +91,37 @@ func NewCloudInit(namespace, name string, obj CloudInit) *CloudInit {
 	obj.Namespace = namespace
 	return &obj
 }
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+// RKE2CertificateList is a list of RKE2Certificate resources
+type RKE2CertificateList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata"`
+
+	Items []RKE2Certificate `json:"items"`
+}
+
+func NewRKE2Certificate(namespace, name string, obj RKE2Certificate) *RKE2Certificate {
+	obj.APIVersion, obj.Kind = SchemeGroupVersion.WithKind("RKE2Certificate").ToAPIVersionAndKind()
+	obj.Name = name
+	obj.Namespace = namespace
+	return &obj
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+// RKE2CertificateRotationList is a list of RKE2CertificateRotation resources
+type RKE2CertificateRotationList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata"`
+
+	Items []RKE2CertificateRotation `json:"items"`
+}
+
+func NewRKE2CertificateRotation(namespace, name string, obj RKE2CertificateRotation) *RKE2CertificateRotation {
+	obj.APIVersion, obj.Kind = SchemeGroupVersion.WithKind("RKE2CertificateRotation").ToAPIVersionAndKind()
+	obj.Name = name
+	obj.Namespace = namespace
+	return &obj
+}

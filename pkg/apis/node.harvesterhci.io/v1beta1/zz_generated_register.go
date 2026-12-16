@@ -28,10 +28,12 @@ import (
 )
 
 var (
-	CloudInitResourceName  = "cloudinits"
-	HugepageResourceName   = "hugepages"
-	KsmtunedResourceName   = "ksmtuneds"
-	NodeConfigResourceName = "nodeconfigs"
+	CloudInitResourceName               = "cloudinits"
+	HugepageResourceName                = "hugepages"
+	KsmtunedResourceName                = "ksmtuneds"
+	NodeConfigResourceName              = "nodeconfigs"
+	RKE2CertificateResourceName         = "rke2certificates"
+	RKE2CertificateRotationResourceName = "rke2certificaterotations"
 )
 
 // SchemeGroupVersion is group version used to register these objects
@@ -63,6 +65,10 @@ func addKnownTypes(scheme *runtime.Scheme) error {
 		&KsmtunedList{},
 		&NodeConfig{},
 		&NodeConfigList{},
+		&RKE2Certificate{},
+		&RKE2CertificateList{},
+		&RKE2CertificateRotation{},
+		&RKE2CertificateRotationList{},
 	)
 	metav1.AddToGroupVersion(scheme, SchemeGroupVersion)
 	return nil

@@ -44,6 +44,14 @@ func (c *FakeNodeV1beta1) NodeConfigs(namespace string) v1beta1.NodeConfigInterf
 	return newFakeNodeConfigs(c, namespace)
 }
 
+func (c *FakeNodeV1beta1) RKE2Certificates() v1beta1.RKE2CertificateInterface {
+	return newFakeRKE2Certificates(c)
+}
+
+func (c *FakeNodeV1beta1) RKE2CertificateRotations() v1beta1.RKE2CertificateRotationInterface {
+	return newFakeRKE2CertificateRotations(c)
+}
+
 // RESTClient returns a RESTClient that is used to communicate
 // with API server by this client implementation.
 func (c *FakeNodeV1beta1) RESTClient() rest.Interface {
