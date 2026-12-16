@@ -26,10 +26,12 @@ import (
 	"github.com/harvester/node-manager/pkg/controller/hugepage"
 	"github.com/harvester/node-manager/pkg/controller/ksmtuned"
 	"github.com/harvester/node-manager/pkg/controller/nodeconfig"
+	"github.com/harvester/node-manager/pkg/controller/rke2cert"
 	ctlnodeharvester "github.com/harvester/node-manager/pkg/generated/controllers/node.harvesterhci.io"
 	"github.com/harvester/node-manager/pkg/metrics"
 	"github.com/harvester/node-manager/pkg/monitor"
 	"github.com/harvester/node-manager/pkg/option"
+	pkgrke2cert "github.com/harvester/node-manager/pkg/rke2cert"
 	"github.com/harvester/node-manager/pkg/utils"
 	"github.com/harvester/node-manager/pkg/version"
 )
@@ -192,6 +194,11 @@ func run(opt *option.Option) error {
 		}
 
 		cloudinit.Register(ctx, opt.NodeName, cloudinits, nds.Cache(), events)
+
+		rke2cert.Register(ctx, opt.NodeName, pkgrke2cert.NewSystemHost(),
+			nodectl.Node().V1beta1().RKE2CertificateRotation(),
+			nodectl.Node().V1beta1().RKE2Certificate(),
+			nds)
 
 		if err := start.All(ctx, opt.Threadiness, nodectl, nodes); err != nil {
 			logrus.Fatalf("error starting, %s", err.Error())
